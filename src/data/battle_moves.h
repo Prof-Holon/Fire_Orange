@@ -3890,7 +3890,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
     [MOVE_BLAZE_KICK] =
     {
         .effect = EFFECT_BLAZE_KICK,
-        .power = 70,
+        .power = 85,
         .type = TYPE_FIRE,
         .accuracy = 90,
         .pp = 10,
