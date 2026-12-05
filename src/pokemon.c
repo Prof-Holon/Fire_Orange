@@ -2527,8 +2527,10 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     if (attackerHoldEffect == HOLD_EFFECT_DOUBLE_PRIZE && attacker->species == SPECIES_MEOWTH) // add for amulet coin
         attack *= 2;
     if (defenderHoldEffect == HOLD_EFFECT_METAL_POWDER && defender->species == SPECIES_DITTO)
+        {
         defense *= 2;
-        spAttack *= 2;
+        spDefense *= 2;
+        }
     if (attackerHoldEffect == HOLD_EFFECT_THICK_CLUB && (attacker->species == SPECIES_CUBONE || attacker->species == SPECIES_MAROWAK))
         attack *= 2;
     // Apply effects of abilities
@@ -2569,14 +2571,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
             gBattleMovePower = (150 * gBattleMovePower) / 100;  
     if (type == TYPE_POISON && attacker->ability == ABILITY_STENCH && attacker->hp <= (attacker->maxHP / 3)) // ADD stench poison boost
             gBattleMovePower = (150 * gBattleMovePower) / 100;  
-    // Hyper Cutter: 1.5x boost for slicing or claw moves
+    // Hyper Cutter: 1.2x boost for slicing or claw moves
     if (attacker->ability == ABILITY_HYPER_CUTTER
     && (gBattleMoves[move].flags & (FLAG_SLICING | FLAG_CLAW)))
-        gBattleMovePower = (150 * gBattleMovePower) / 100;
-    // Rock Head: 1.5x boost for head moves
+        gBattleMovePower = (120 * gBattleMovePower) / 100;
+    // Rock Head: 1.2x boost for head moves
     if (attacker->ability == ABILITY_ROCK_HEAD
     && (gBattleMoves[move].flags & FLAG_HEAD))
-        gBattleMovePower = (150 * gBattleMovePower) / 100;
+        gBattleMovePower = (120 * gBattleMovePower) / 100;
 
     // Self-destruct / Explosion cut defense in half
     if (gBattleMoves[gCurrentMove].effect == EFFECT_EXPLOSION)
@@ -2587,7 +2589,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         if (gCritMultiplier == 2)
         {
             // Critical hit, if attacker has lost attack stat stages then ignore stat drop
-            if (attacker->statStages[STAT_ATK] > DEFAULT_STAT_STAGE)
+            if (attacker->statStages[STAT_ATK] > DEFAULT_STAT_STAGE
             && defender->ability != ABILITY_PRESSURE)          // ADD
                 APPLY_STAT_MOD(damage, attacker, attack, STAT_ATK)
             else
@@ -2657,7 +2659,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         if (gCritMultiplier == 2)
         {
             // Critical hit, if attacker has lost sp. attack stat stages then ignore stat drop
-            if (attacker->statStages[STAT_SPATK] > DEFAULT_STAT_STAGE)
+            if (attacker->statStages[STAT_SPATK] > DEFAULT_STAT_STAGE
             && defender->ability != ABILITY_PRESSURE)          // ADD
                 APPLY_STAT_MOD(damage, attacker, spAttack, STAT_SPATK)
             else

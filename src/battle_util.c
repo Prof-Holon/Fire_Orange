@@ -1879,6 +1879,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
                         }
                         gLastUsedAbility = gBattleMons[battler].ability;
                         RecordAbilityBattle(battler, gLastUsedAbility);
+                        gBattleScripting.battler = battler;
                         BattleScriptPushCursor();
                         gBattlescriptCurrInstr = BattleScript_LowHpAbilityBoost;
                         effect++;
